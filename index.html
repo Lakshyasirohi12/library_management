@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Seat & Resource Booking System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ LOGIN SCREEN (simulated, no real authentication) ============ -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="logo">📚</div>
+      <h1>Library Seat Booking</h1>
+      <p>Enter your name to continue</p>
+      <input type="text" id="nameInput" placeholder="e.g. Rahul Sharma" maxlength="30">
+      <button class="btn btn-primary" onclick="login()">Login</button>
+    </div>
+  </div>
+
+  <!-- ============ MAIN APPLICATION ============ -->
+  <div id="app" class="app hidden">
+
+    <!-- Sidebar navigation -->
+    <aside class="sidebar">
+      <div class="brand">📚 <span>LibraryHub</span></div>
+      <nav>
+        <button class="nav-btn active" data-section="dashboard" onclick="showSection('dashboard')">🏠 Dashboard</button>
+        <button class="nav-btn" data-section="book" onclick="showSection('book')">💺 Book a Seat</button>
+        <button class="nav-btn" data-section="bookings" onclick="showSection('bookings')">🗂️ My Bookings</button>
+        <button class="nav-btn" data-section="resources" onclick="showSection('resources')">🖥️ Resources</button>
+        <button class="nav-btn" data-section="admin" onclick="showSection('admin')">🛠️ Admin Panel</button>
+      </nav>
+      <button class="btn btn-light logout" onclick="logout()">🚪 Logout</button>
+    </aside>
+
+    <main class="content">
+
+      <!-- ===== DASHBOARD (also contains the seat map and booking form) ===== -->
+      <section id="dashboard" class="section active">
+        <div class="welcome card">
+          <h2>👋 Welcome, <span id="studentName"></span>!</h2>
+          <p id="todayDate"></p>
+        </div>
+
+        <div class="stats">
+          <div class="stat card"><span class="stat-icon">🪑</span><h3 id="statTotal">0</h3><p>Total Seats</p></div>
+          <div class="stat card"><span class="stat-icon">🟢</span><h3 id="statAvailable">0</h3><p>Available Seats</p></div>
+          <div class="stat card"><span class="stat-icon">🔴</span><h3 id="statOccupied">0</h3><p>Occupied Seats</p></div>
+          <div class="stat card"><span class="stat-icon">📌</span><h3 id="statMine">0</h3><p>My Active Bookings</p></div>
+        </div>
+
+        <div class="booking-area" id="bookSection">
+          <div class="card">
+            <h3>Seat Map</h3>
+            <div class="legend">
+              <span><i class="dot available"></i> Available</span>
+              <span><i class="dot occupied"></i> Occupied</span>
+              <span><i class="dot selected"></i> Selected</span>
+              <span><i class="dot unavailable"></i> Unavailable (Admin)</span>
+            </div>
+            <div id="seatGrid" class="seat-grid"></div>
+          </div>
+
+          <div class="card">
+            <h3>Book Your Seat</h3>
+            <p id="noSeatMsg" class="muted">Click a green seat to select it.</p>
+            <div id="bookingForm" class="hidden">
+              <label for="durationSelect">Duration</label>
+              <select id="durationSelect" onchange="renderSummary()">
+                <option value="30">30 minutes</option>
+                <option value="60">1 hour</option>
+                <option value="120">2 hours</option>
+                <option value="180">3 hours</option>
+              </select>
+              <div class="summary" id="summaryBox"></div>
+              <button class="btn btn-primary full" onclick="bookSeat()">Book Seat</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== MY BOOKINGS ===== -->
+      <section id="bookings" class="section">
+        <div class="card">
+          <h2>🗂️ My Bookings</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Seat</th><th>Date</th><th>Time</th><th>Duration</th><th>Status</th><th>Remaining</th><th>Action</th></tr>
+              </thead>
+              <tbody id="bookingTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== RESOURCES ===== -->
+      <section id="resources" class="section">
+        <h2 class="page-title">🖥️ Library Resources</h2>
+        <div id="resourceGrid" class="resource-grid"></div>
+      </section>
+
+      <!-- ===== ADMIN PANEL ===== -->
+      <section id="admin" class="section">
+        <h2 class="page-title">🛠️ Admin Panel (Demo)</h2>
+        <div class="stats" id="adminStats"></div>
+
+        <div class="card">
+          <h3>All Seats</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Seat</th><th>Status</th><th>Used By</th><th>Action</th></tr></thead>
+              <tbody id="adminSeatTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>All Bookings</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Student</th><th>Seat</th><th>Date</th><th>Time</th><th>Duration</th><th>Status</th></tr></thead>
+              <tbody id="adminBookingTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Notification (toast) -->
+  <div id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>     
